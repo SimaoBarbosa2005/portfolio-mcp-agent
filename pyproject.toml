@@ -1,0 +1,19 @@
+[project]
+name = "portfolio-agent"
+version = "0.1.0"
+description = "Read-only MCP server that lets an AI assistant analyse a personal investment portfolio."
+requires-python = ">=3.11"
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

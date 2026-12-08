@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+*.egg-info/
+.cache/
+# Your real portfolio stays local. Only the synthetic example is committed.
+*.xlsx
+!examples/example_portfolio.xlsx
