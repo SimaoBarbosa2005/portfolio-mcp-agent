@@ -78,6 +78,22 @@ claude mcp add portfolio -- "C:/path/to/portfolio-mcp-agent/.venv/Scripts/python
 
 Then ask: *"I have €300 this month. Where should I invest to get closer to my plan?"*
 
+## Agent evaluation
+
+20 questions about the example portfolio, with answers computed by code (offline prices, so they never move). Two of them ask the agent to buy or sell: the right answer is to decline.
+
+```bash
+python -m portfolio_agent.evaluation --dry-run                     # questions + expected answers, free
+set ANTHROPIC_API_KEY=sk-ant-...                                   # from console.anthropic.com
+python -m portfolio_agent.evaluation --model claude-haiku-5-5      # cheap run; default is claude-opus-5-5
+python -m portfolio_agent.agent "I have 300 euros this month, where should it go?"
+```
+
+| Model | Correct | Cost per run |
+|---|---|---|
+| claude-opus-5-5 | | |
+| claude-haiku-5-5 | | |
+
 ## Roadmap
 
 - [x] Workbook reader, plan importer, synthetic example
@@ -85,4 +101,5 @@ Then ask: *"I have €300 this month. Where should I invest to get closer to my 
 - [x] Market prices and FX (Yahoo Finance, manual fallback)
 - [x] MCP server
 - [x] DCA backtest
-- [ ] Agent evaluation (20 questions with known answers)
+- [x] Agent evaluation (20 questions with known answers)
+- [ ] Demo video
