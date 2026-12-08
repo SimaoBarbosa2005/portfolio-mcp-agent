@@ -33,11 +33,52 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Tools
+
+| Tool | What it returns |
+|---|---|
+| `read_portfolio` | Positions, value, invested and gain per asset; the plan |
+| `get_prices` | Latest prices (Yahoo Finance, or the `Prices` sheet as fallback) and FX |
+| `compute_drift` | Each group's weight vs. target, in percentage points and EUR |
+| `suggest_contribution(cash_eur)` | Buy-only split of new cash that gets closest to the plan |
+| `simulate_purchase(buys_eur)` | Drift before and after a set of buys you choose |
+
+### Safety limits
+
+- Read-only: every tool is annotated `readOnlyHint`, and there is no tool that places, edits or cancels orders.
+- One file: the workbook path is set when the server starts; no tool takes a path.
+- Every answer says whether prices are live or manual and repeats any warnings.
+
+## Connect it
+
+Run with `--offline` to use only the workbook's manual prices.
+
+**Claude Code**
+
+```bash
+claude mcp add portfolio -- "C:/path/to/portfolio-mcp-agent/.venv/Scripts/python.exe" -m portfolio_agent.server --workbook "C:/path/to/portfolio.xlsx"
+```
+
+**Claude Desktop**: Settings → Developer → Edit Config, then add:
+
+```json
+{
+  "mcpServers": {
+    "portfolio": {
+      "command": "C:/path/to/portfolio-mcp-agent/.venv/Scripts/python.exe",
+      "args": ["-m", "portfolio_agent.server", "--workbook", "C:/path/to/portfolio.xlsx"]
+    }
+  }
+}
+```
+
+Then ask: *"I have €300 this month. Where should I invest to get closer to my plan?"*
+
 ## Roadmap
 
 - [x] Workbook reader, plan importer, synthetic example
 - [x] Drift and rebalancing calculations
 - [x] Market prices and FX (Yahoo Finance, manual fallback)
-- [ ] MCP server
+- [x] MCP server
 - [ ] DCA backtest
 - [ ] Agent evaluation (20 questions with known answers)
