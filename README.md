@@ -42,6 +42,10 @@ pytest
 | `compute_drift` | Each group's weight vs. target, in percentage points and EUR |
 | `suggest_contribution(cash_eur)` | Buy-only split of new cash that gets closest to the plan |
 | `simulate_purchase(buys_eur)` | Drift before and after a set of buys you choose |
+| `return_history(since_year)` | Calendar-year returns in EUR per asset |
+| `backtest_dca(monthly_eur, start_year, initial_eur, strategy)` | Monthly investing in the plan since a year: invested, final value, annualised return, max drawdown |
+
+Example: the sample 60/25/15 plan (VWCE / SC0J / MSFT+KO), €800 then €300 a month from Jan 2020 to Dec 2026, gives €26,000 invested → €42,622 (13.7% a year money-weighted, 18.2% max drawdown). Past returns do not predict future ones.
 
 ### Safety limits
 
@@ -80,5 +84,5 @@ Then ask: *"I have €300 this month. Where should I invest to get closer to my 
 - [x] Drift and rebalancing calculations
 - [x] Market prices and FX (Yahoo Finance, manual fallback)
 - [x] MCP server
-- [ ] DCA backtest
+- [x] DCA backtest
 - [ ] Agent evaluation (20 questions with known answers)
