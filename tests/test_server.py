@@ -15,7 +15,8 @@ def test_tools_are_listed_read_only(tmp_path):
     server = build_server(make_tools(tmp_path))
     tools = asyncio.run(server.list_tools())
     assert {t.name for t in tools} == {"read_portfolio", "get_prices", "compute_drift",
-                                       "suggest_contribution", "simulate_purchase"}
+                                       "suggest_contribution", "simulate_purchase",
+                                       "return_history", "backtest_dca"}
     assert all(t.annotations.read_only_hint for t in tools)
     assert not any("path" in str(t.input_schema) for t in tools)
 

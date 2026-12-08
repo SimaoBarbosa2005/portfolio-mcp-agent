@@ -55,6 +55,19 @@ def build_server(tools: PortfolioTools) -> MCPServer:
         A simulation only: nothing is bought."""
         return tools.simulate_purchase(buys_eur)
 
+    @server.tool(annotations=READ)
+    def return_history(since_year: int = 2020) -> dict:
+        """Calendar-year returns in EUR of each asset in the plan since a year (dividends reinvested)."""
+        return tools.return_history(since_year)
+
+    @server.tool(annotations=READ)
+    def backtest_dca(monthly_eur: float, start_year: int = 2020, initial_eur: float = 0.0,
+                     strategy: str = "plan") -> dict:
+        """Backtest investing monthly_eur every month in the plan since start_year.
+        strategy "plan" splits by target weights; "rebalance" sends cash to underweight groups.
+        Returns invested, final value, annualised return and max drawdown."""
+        return tools.backtest_dca(monthly_eur, start_year, initial_eur, strategy)
+
     return server
 
 
