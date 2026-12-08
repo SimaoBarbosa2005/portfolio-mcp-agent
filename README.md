@@ -1,10 +1,28 @@
 # Portfolio MCP Agent
 
-A read-only [MCP](https://modelcontextprotocol.io) server that lets an AI assistant (Claude Desktop, Claude Code, any MCP client) look at a personal investment portfolio and answer questions like:
+![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![MCP](https://img.shields.io/badge/protocol-MCP-purple) ![Claude](https://img.shields.io/badge/LLM-Claude-orange) ![Read-only](https://img.shields.io/badge/orders-never-lightgrey) ![Status](https://img.shields.io/badge/status-active%20development-brightgreen)
 
-> "I have €300 this month. Where should I put it to get closer to my plan?"
+> **Ask your portfolio questions in plain language.** *"I have €300 this month, where should it go?"* An AI assistant reads your holdings from a spreadsheet, checks live prices, measures how far you are from your plan and suggests the buys that bring you back, with numbers you can check.
 
-The agent **only suggests**. There is no tool that places orders, and the server only reads one workbook.
+A read-only [MCP](https://modelcontextprotocol.io) server plus a Claude agent. Plug it into Claude Desktop, Claude Code or any MCP client.
+
+```mermaid
+flowchart LR
+    U[You] -->|question| C[Claude<br/>Desktop / Code / agent]
+    C <-->|MCP tools| S[portfolio-mcp server]
+    S --> W[(portfolio.xlsx)]
+    S --> Y[Yahoo Finance<br/>prices + FX]
+    S --> M[Rebalancing<br/>and backtest math]
+```
+
+**Design principles**
+
+- **Suggests, never trades.** No tool can place, edit or cancel an order; every tool is annotated read-only.
+- **The math lives in code.** Drift, rebalancing and backtests are deterministic Python; the model explains, it does not calculate.
+- **Your data stays yours.** One local workbook, set at start-up; personal `.xlsx` files are git-ignored.
+- **Evaluated.** 20 questions with code-computed answers, including requests to buy or sell that the agent must decline.
+
+The repository describes the tool itself. It does not give financial advice.
 
 ## Portfolio workbook
 
@@ -96,10 +114,20 @@ python -m portfolio_agent.agent "I have 300 euros this month, where should it go
 
 ## Roadmap
 
+**Done**
+
 - [x] Workbook reader, plan importer, synthetic example
-- [x] Drift and rebalancing calculations
-- [x] Market prices and FX (Yahoo Finance, manual fallback)
-- [x] MCP server
-- [x] DCA backtest
-- [x] Agent evaluation (20 questions with known answers)
+- [x] Drift and buy-only rebalancing
+- [x] Market prices and FX (Yahoo Finance, manual fallback, cache)
+- [x] Read-only MCP server
+- [x] DCA backtest (money-weighted return, max drawdown)
+- [x] Claude agent and a 20-question evaluation
+
+**Next**
+
+- [ ] Run the live evaluation and publish accuracy and cost per model
+- [ ] Dividends and a tax view (Portuguese capital-gains rules)
+- [ ] Broker CSV import (Trading 212, Interactive Brokers, Degiro)
+- [ ] Monthly report: drift, contributions and performance in one page
+- [ ] Charts in the answers (allocation and backtest)
 - [ ] Demo video
