@@ -3,7 +3,10 @@ name = "portfolio-agent"
 version = "0.1.0"
 description = "Read-only MCP server that lets an AI assistant analyse a personal investment portfolio."
 requires-python = ">=3.11"
-dependencies = ["openpyxl>=3.1", "yfinance>=0.2.50"]
+dependencies = ["openpyxl>=3.1", "yfinance>=0.2.50", "mcp>=2.0"]
+
+[project.scripts]
+portfolio-mcp = "portfolio_agent.server:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
