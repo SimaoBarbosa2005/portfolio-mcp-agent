@@ -37,7 +37,7 @@ pytest
 
 - [x] Workbook reader, plan importer, synthetic example
 - [x] Drift and rebalancing calculations
-- [ ] Market prices and FX
+- [x] Market prices and FX (Yahoo Finance, manual fallback)
 - [ ] MCP server
 - [ ] DCA backtest
 - [ ] Agent evaluation (20 questions with known answers)

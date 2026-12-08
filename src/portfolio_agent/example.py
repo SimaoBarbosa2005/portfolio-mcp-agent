@@ -15,7 +15,7 @@ ASSETS = [
     ("KO", "Coca-Cola", "Individual stocks", "USD", "KO", "US1912161007"),
 ]
 # Illustrative prices only, not market data.
-START_PRICES = {"VWCE": 120.0, "SC0J": 980.0, "MSFT": 420.0, "KO": 62.0}
+START_PRICES = {"VWCE": 135.0, "SC0J": 115.0, "MSFT": 420.0, "KO": 68.0}
 MONTHLY_DRIFT = {"VWCE": 0.008, "SC0J": 0.010, "MSFT": 0.012, "KO": 0.003}
 EUR_PER_USD = 0.92
 
