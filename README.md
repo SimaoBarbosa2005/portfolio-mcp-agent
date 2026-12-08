@@ -36,7 +36,7 @@ pytest
 ## Roadmap
 
 - [x] Workbook reader, plan importer, synthetic example
-- [ ] Drift and rebalancing calculations
+- [x] Drift and rebalancing calculations
 - [ ] Market prices and FX
 - [ ] MCP server
 - [ ] DCA backtest
